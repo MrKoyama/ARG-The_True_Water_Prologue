@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>オープンキャンパス特別案内 | 天水恩寵会</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Yu Mincho", "MS PMincho", "Hiragino Mincho ProN", serif;
+    background-color: #fdfcf9;
+    color: #5c554d;
+    line-height: 1.8;
+    letter-spacing: 0.05em;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* 独立した特設ページ用のシンプルなヘッダー */
+  header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #efeae1;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo-text {
+    font-size: 20px;
+    font-weight: normal;
+    color: #8c7e6b;
+    letter-spacing: 0.2em;
+    margin: 0;
+  }
+
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    box-sizing: border-box;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .page-title {
+    font-size: 28px;
+    font-weight: normal;
+    color: #8c7e6b;
+    margin-bottom: 10px;
+  }
+
+  .page-subtitle {
+    font-size: 15px;
+    color: #a69a8a;
+  }
+
+  .main-image {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-bottom: 50px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+  }
+
+  .section {
+    margin-bottom: 60px;
+  }
+
+  .section-h2 {
+    font-size: 22px;
+    font-weight: normal;
+    color: #8c7e6b;
+    border-bottom: 1px solid #efeae1;
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+  }
+
+  .content-text {
+    font-size: 15px;
+    line-height: 2;
+    margin-bottom: 20px;
+  }
+
+  .welcome-box {
+    background-color: #f7f5f0;
+    padding: 40px;
+    border-radius: 4px;
+    text-align: center;
+    margin-top: 40px;
+    border-top: 3px solid #bfa888;
+  }
+
+  .welcome-box h3 {
+    font-size: 18px;
+    color: #8c7e6b;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-weight: normal;
+  }
+
+  .btn-login {
+    display: inline-block;
+    background-color: transparent;
+    color: #8c7e6b;
+    padding: 12px 30px;
+    border: 1px solid #efeae1;
+    border-radius: 30px;
+    font-size: 14px;
+    margin-top: 20px;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .btn-login:hover {
+    background-color: #ffffff;
+    border-color: #bfa888;
+    color: #bfa888;
+  }
+
+  /* Login Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(2px);
+  }
+
+  .login-container {
+    background-color: #ffffff;
+    border: 1px solid #efeae1;
+    border-radius: 4px;
+    padding: 40px 30px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    text-align: center;
+    position: relative;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #a69a8a;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .close-btn:hover {
+    color: #8c7e6b;
+  }
+
+  .login-title {
+    font-size: 20px;
+    font-weight: normal;
+    color: #8c7e6b;
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+
+  .password-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #efeae1;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #5c554d;
+    box-sizing: border-box;
+    background-color: #fdfcf9;
+    text-align: center;
+    letter-spacing: 0.1em;
+    margin-bottom: 15px;
+  }
+
+  .password-input:focus {
+    outline: none;
+    border-color: #bfa888;
+  }
+
+  .submit-btn {
+    width: 100%;
+    background-color: #bfa888;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    font-size: 14px;
+    font-family: inherit;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+
+  .submit-btn:hover {
+    background-color: #a68f6d;
+  }
+
+  .hint-link {
+    font-size: 12px;
+    color: #a69a8a;
+    text-decoration: underline;
+    cursor: pointer;
+    display: inline-block;
+    margin-top: 15px;
+  }
+
+  .hint-message {
+    display: none;
+    margin-top: 15px;
+    font-size: 12px;
+    color: #cc6666;
+    background-color: #fff9f5;
+    padding: 10px;
+    border-radius: 4px;
+    line-height: 1.5;
+  }
+
+  .error-message {
+    display: none;
+    color: #cc6666;
+    font-size: 12px;
+    margin-bottom: 15px;
+  }
+
+  footer {
+    background-color: #ffffff;
+    border-top: 1px solid #efeae1;
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .footer-meta {
+    font-size: 11px;
+    color: #b3b3b3;
+    font-family: sans-serif;
+  }
+
+  .footer-meta p {
+    margin: 5px 0;
+  }
+
+  @media (max-width: 900px) {
+    .page-title {
+      font-size: 24px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <!-- 本編へのリンクを外し、テキストのみのロゴに変更 -->
+  <h1 class="logo-text">天水恩寵会</h1>
+</header>
+
+<main>
+  <div class="page-header">
+    <h1 class="page-title">オープンキャンパス特別案内</h1>
+    <p class="page-subtitle">新たなる道へ歩み出す、高校生の皆様へ</p>
+  </div>
+
+  <img src="images/oc-intro.png" alt="清らかな水と新しい門出" class="main-image">
+
+  <section class="section">
+    <h2 class="section-h2">天水恩寵会へようこそ</h2>
+    <p class="content-text">
+      本日は、オープンキャンパスへお越しいただき誠にありがとうございます。皆様がこれから歩む新たな生活、そしてその先の未来が、光り輝くものであることを心よりお祈り申し上げます。
+    </p>
+    <p class="content-text">
+      私たち「天水恩寵会」は、現代社会に蔓延する目に見えない不浄や澱みから魂を解放し、清らかな本来の姿を取り戻すことを目的として活動している団体です。このキャンパス内でも、有志の学生たちが集い、静かに教えを深め合っております。
+    </p>
+  </section>
+
+  <section class="section">
+    <h2 class="section-h2">「奇跡の水」の分かち合い</h2>
+    <p class="content-text">
+      私たちの活動の中心にあるのは、遥か地下深くで浄化された無垢なる湧き水です。<br>
+      一切の穢れを知らないこの水は、日々の生活で疲れ果てた心と身体の奥深くまで浸透し、静かなる安らぎを与えてくれます。私たちはこの恵みを「奇跡の水」と呼び、互いに分かち合うことで、健やかな共同体を形成しています。
+    </p>
+    <p class="content-text">
+      真の安らぎと、揺るぎない真理を求める方々を、私たちはいつでもお待ちしております。
+    </p>
+  </section>
+
+  <div class="welcome-box">
+    <h3>より深く知りたいと望む方へ</h3>
+    <p class="content-text" style="font-size: 14px; margin-bottom: 0;">
+      すでにお導きを受けられた関係者の方は、以下の専用窓口よりお進みください。
+    </p>
+    <button class="btn-login" id="openLoginBtn">関係者用ログイン</button>
+  </div>
+
+</main>
+
+<!-- Login Modal -->
+<div class="modal-overlay" id="loginModal">
+  <div class="login-container">
+    <button class="close-btn" id="closeLoginBtn">×</button>
+    <h2 class="login-title">関係者用ポータル</h2>
+    <form id="loginForm">
+      <input type="password" id="passwordInput" class="password-input" placeholder="パスワードを入力" autocomplete="off">
+      <div class="error-message" id="errorMessage">パスワードが正しくありません。</div>
+      <button type="submit" class="submit-btn">ログイン</button>
+    </form>
+    
+    <span class="hint-link" id="showHintBtn">パスワードを忘れた方はこちら</span>
+    <div class="hint-message" id="hintMessage">
+      ※アクセス権限のある学生勧誘員へ。<br>
+      本日のパスワードは、配布した<strong>「案内のチラシの最下部」</strong>に記載されています。
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-meta">
+    <p>このサイトの内容はフィクションです。登場する人物・団体・名称等は架空のものであり、実在のものとは関係ありません。</p>
+    <p>&lt; 1/00 &gt;</p>
+  </div>
+</footer>
+
+<script>
+  // Modal Logic
+  const openLoginBtn = document.getElementById('openLoginBtn');
+  const closeLoginBtn = document.getElementById('closeLoginBtn');
+  const loginModal = document.getElementById('loginModal');
+  const loginForm = document.getElementById('loginForm');
+  const passwordInput = document.getElementById('passwordInput');
+  const errorMessage = document.getElementById('errorMessage');
+  const showHintBtn = document.getElementById('showHintBtn');
+  const hintMessage = document.getElementById('hintMessage');
+
+  openLoginBtn.addEventListener('click', () => {
+    loginModal.style.display = 'flex';
+  });
+
+  closeLoginBtn.addEventListener('click', () => {
+    loginModal.style.display = 'none';
+    resetModal();
+  });
+
+  loginModal.addEventListener('click', (e) => {
+    if (e.target === loginModal) {
+      loginModal.style.display = 'none';
+      resetModal();
+    }
+  });
+
+  showHintBtn.addEventListener('click', () => {
+    hintMessage.style.display = 'block';
+  });
+
+  loginForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const inputVal = passwordInput.value.trim();
+    
+    // 【ここにチラシ裏面に記載するパスワードを設定します】
+    if (inputVal === "truth_water") {
+      errorMessage.style.display = 'none';
+      // マニュアルページへ遷移
+      window.location.href = "recruit-manual.html"; 
+    } else {
+      errorMessage.style.display = 'block';
+      passwordInput.value = "";
+    }
+  });
+
+  passwordInput.addEventListener('input', function() {
+    errorMessage.style.display = 'none';
+  });
+
+  function resetModal() {
+    passwordInput.value = "";
+    errorMessage.style.display = 'none';
+    hintMessage.style.display = 'none';
+  }
+</script>
+</body>
+</html>
